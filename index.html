@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #000000;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+
+      background: linear-gradient(
+        to bottom,
+        #000000 0%,
+        #000010 20%,
+        #000020 40%,
+        #000044 60%,
+        #000066 80%,
+        #1d258c 100%
+      );
+
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+
+    /* chapters */
+
+    .chapter {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    /* numbers */
+
+    .star {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      color: #c82525;
+      font-family: Helvetica, sans-serif;
+      font-size: 70px;
+      line-height: 1;
+      text-shadow: 0 0 12px #ffffff;
+
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* chapter text */
+
+    .chapter-text {
+      position: absolute;
+      top: 58%;
+
+      width: 25%;
+      color: white;
+      font-family: Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: left;
+
+      z-index: 5;
+    }
+
+    .text-right {
+      right: 5%;
+    }
+
+    .text-left {
+      left: 5%;
+    }
+
+    /* music chart */
+
+    .music-section {
+      width: 90%;
+      margin: 0 auto;
+      padding: 100px 0;
+
+      color: white;
+      font-family: Helvetica, sans-serif;
+      border: none;
+      outline: none;
+      box-shadow: none;
+    }
+
+    .music-title {
+      font-family: Helvetica, sans-serif;
+      font-size: 35px;
+      font-weight: normal;
+      letter-spacing: normal;
+      margin-bottom: 45px;
+      text-align: left;
+      color: white;
+    }
+
+    .music-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .song-caption {
+      flex: 1;
+      min-height: 120px;
+      padding: 15px;
+      border: none;
+
+      background: rgba(0,0,20,0.2);
+
+      font-family: Helvetica, sans-serif;
+      color: white;
+    }
+
+    .song-caption span {
+      font-family: Helvetica, sans-serif;
+      font-size: 25px;
+      color: #ffffff;
+    }
+
+    .song-caption h2 {
+      font-family: Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: normal;
+      letter-spacing: normal;
+    }
+
+    .song-caption p {
+      font-family: Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.8;
+      max-width: 500px;
+    }
+
+    /* image and audio */
+
+    .song-media {
+      width: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .song-media img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    .song-media audio {
+      width: 150px;
+      height: 35px;
+    }
+
+    /* half screen art section */
+
+    .art-section {
+      height: 50vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .art-section pre {
+      color: white;
+      font-family: monospace;
+      font-size: 7px;
+      line-height: 1.1;
+      white-space: pre;
+      margin: 0;
+    }
+
+    /* emoji art section */
+
+    .emoji-art-section {
+      height: 50vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .emoji-art-section pre {
+      color: white;
+      font-family: monospace;
+      font-size: 7px;
+      line-height: 1.1;
+      white-space: pre;
+      margin: 0;
+    }
+
+    /* about pharrell section */
+
+    #sky6 {
+      height: auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 100px 5%;
+    }
+
+    /* end title */
+
+    .end-title {
+      width: 100%;
+      font-family: Helvetica, sans-serif;
+      font-size: 35px;
+      font-weight: normal;
+      color: white;
+      text-align: left;
+      margin: 0 0 45px 0;
+    }
+
+
+    .final-text {
+      width: 100%;
+      min-height: 300px;
+      padding: 45px;
+
+      border: none;
+      background: rgba(0,0,20,0.2);
+
+      color: white;
+      font-family: Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    /* four image grid */
+
+    .image-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-top: 45px;
+    }
+
+    .image-grid img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+  <!-- chapter 1 -->
+
+  <section class="chapter" id="sky1">
+
+    <span class="star">1</span>
+
+    <div class="chapter-text text-right">
+
+      It began simply as a four-beat count-in—an alternative
+      to using a metronome—to get the track started right on the beat.
+
+    </div>
+
+  </section>
+
+
+  <!-- chapter 2 -->
+
+  <section class="chapter" id="sky2">
+
+    <span class="star">2</span>
+
+    <div class="chapter-text text-left">
+
+      Over time, particularly during an era when producers
+      rarely received spoken callouts or public credit,
+      the recurring 4-beat rhythm became his unmistakable trademark.
+
+    </div>
+
+  </section>
+
+
+  <!-- chapter 3 -->
+
+  <section class="chapter" id="sky3">
+
+    <span class="star">3</span>
+
+    <div class="chapter-text text-right">
+
+      Many of his tracks feature a signature beat pickup
+      measure that can sound like a subtle record skip
+      before the full instrumentation drops.
+
+    </div>
+
+  </section>
+
+
+  <!-- chapter 4 -->
+
+  <section class="chapter" id="sky4r">
+
+    <span class="star">4</span>
+
+    <div class="chapter-text text-left">
+
+      A distinctive four-count beat intro at the start
+      of his songs instead of a spoken vocal tag.
+
+    </div>
+
+  </section>
+
+
+  <section class="emoji-art-section">
+
+    <pre>
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣧⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⢾⣷⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡰⣿⠏⠙⢯⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣟⠃⠀⠀⠀⣷⠀⠀⠀⢠⣢⡀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢠⣴⣦⣶⣤⣴⣽⠃⠀⠀⠀⠰⠃⠀⠀⠀⠀⢻⣶⣟⡷⠖⣦⣄⠀
+⠀⠀⠀⠀⢸⣾⣿⣟⣿⣻⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡧⡀⠀⠀⠈⢣
+⠀⠀⠀⠀⠀⠘⠳⠿⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣷⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡠⣤⣴⣶⣤⠀⠀⠀⠀⠀⠀⠀⢫⣧⡀⠀⠀
+⠀⠀⠀⠀⠀⣀⣠⣠⣶⣺⣿⣟⣷⣟⣿⣿⡣⠀⠀⠀⠀⠀⠀⣀⣄⣷⣧⠀⠀
+⠀⠀⠀⠀⢘⣷⣾⣻⣾⣻⣶⣟⣷⣟⡷⢾⡳⠀⠀⠀⠀⠀⣘⣷⣟⣷⣟⡇⠀
+⠀⠀⠀⠀⠸⣿⣿⢿⠼⠟⠛⠉⠉⠀⠀⢸⢟⠀⠀⠀⠀⠀⠘⢯⡿⡧⠟⠁⠀
+⠀⠀⠀⠀⠸⣿⠁⠀⠀⠀⠀⠀⠀⠀⠀⣸⢏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢰⣿⠀⠀⠀⠀⠀⣠⣖⣷⣟⣻⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⢀⣠⣄⣰⣾⠀⠀⠀⠀⠀⢳⣟⣷⣟⣿⡎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⢰⡿⣷⡿⣷⣿⠀⠀⠀⠀⠀⠀⠉⠃⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠘⣿⣯⣿⣯⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+    </pre>
+
+  </section>
+
+
+
+
+  <section class="music-section" id="music-chart">
+
+    <h1 class="music-title">TOP 4 TRACKS</h1>
+
+
+    <div class="music-row">
+
+      <div class="song-caption">
+
+        <span>1</span>
+
+        <h2>Happy</h2>
+
+        <p>
+          Released for the Despicable Me 2 soundtrack. Spent 10 weeks at number one on the Billboard Hot 100 and became his defining signature solo anthem. 1.85 Billion Streams.
+        </p>
+
+      </div>
+
+      <div class="song-media">
+
+        <img src="happy.jpg" alt="Happy album cover">
+
+        <audio controls>
+          <source src="happy.mp3" type="audio/mpeg">
+        </audio>
+
+      </div>
+
+    </div>
+
+
+ 
+    <div class="music-row">
+
+      <div class="song-caption">
+
+        <span>2</span>
+
+        <h2>Get Lucky</h2>
+
+        <p>
+          Disco-funk song where Pharrell co-wrote and sang in. 1.47 Billion Streams (+ 743 million for the album version).
+        </p>
+
+      </div>
+
+      <div class="song-media">
+
+        <img src="getlucky.jpeg" alt="Get Lucky album cover">
+
+        <audio controls>
+          <source src="getlucky.mp3" type="audio/mpeg">
+        </audio>
+
+      </div>
+
+    </div>
+
+
+   
+
+    <div class="music-row">
+
+      <div class="song-caption">
+
+        <span>3</span>
+
+        <h2>Blurred Lines</h2>
+
+        <p>
+          Co-written, co-produced, and featured by Pharrell, dominated the Billboard Hot 100 for 12 weeks, in 2013. 1.47 Billion Streams.
+        </p>
+
+      </div>
+
+      <div class="song-media">
+
+        <img src="blurredlines.jpeg" alt="Blurred Lines album cover">
+
+        <audio controls>
+          <source src="blurredlines.mp3" type="audio/mpeg">
+        </audio>
+
+      </div>
+
+    </div>
+
+
+
+
+    <div class="music-row">
+
+      <div class="song-caption">
+
+        <span>4</span>
+
+        <h2>Drop It Like It's Hot</h2>
+
+        <p>
+          Released when Pharrell Williams was in his band the Neptunes. They used human vocalazations for the beat and mouth clicks instead of using standard electronic drum samples. 862 Million Streams.
+        </p>
+
+      </div>
+
+      <div class="song-media">
+
+        <img src="dropitlikeitshot.jpeg" alt="Drop It Like It's Hot album cover">
+
+        <audio controls>
+          <source src="dropitlikeitshot.mp3" type="audio/mpeg">
+        </audio>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <section class="art-section">
+
+    <pre>
+⡃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣯⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢄⣠⡰⠘⣫⠭⠴⠙⠒⠒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢘⣬⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⣤⣰⣒⡶⣤⣦⣥⡽⣿⢿⣿⣶⢧⣖⣒⣒⡂⡄⡤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⠈⠒⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠙⠛⠻⠷⢿⣯⣿⣳⣿⣾⢿⣟⣾⣿⣿⣿⣷⣷⠷⠏⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⠀⠀⠀⠂⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⢢⠀⠀⠀⠀⠑⣤⡤⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⢀⠀⡀⠤⡄⠀⣲⣒⠢⢤⣀⣤⡤⠀⣔⣀⣠⣠⣶⣄⣤⣤⣿⣯⠦⠒⠀⠀⠈⠑⢄⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⠀⠼⣿⡟⣯⠘⣫⣏⠋⢛⣹⣿⠻⠻⡿⠿⣿⡏⢽⠿⠡⣿⠁⠀⠀⣿⠃⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⣄⡧⠀⠀⠀⠀⠀⠀⠀⠀⠩⣿⣶⡍⠍⣫⣿⠁⢀⢸⣿⣶⣾⣯⡜⣽⡷⡇⢢⣔⣿⠤⠀⠀⠰⠀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢭⠀⠀⡀⣀⣀⣀⣀⣀⣀⣿⣿⢳⠈⢨⣭⠄⢸⡭⣿⣿⣽⣿⡇⣏⡇⡇⠈⠧⠛⣿⠀⠀⠀⠀⠀⠀⠀⠈⢱⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⣺⣿⢶⠲⣺⣾⣾⡇⠠⣿⣿⣿⣷⣿⣿⠛⣉⠉⢙⣀⡀⢯⣼⣴⣿⣿⡇⣿⡇⣟⡍⢽⣿⡟⠀⠴⠦⡀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⡇⢸⠑⢳⢿⡤⠀⠈⡟⣿⣿⠉⠉⠀⠈⠉⠈⠈⠁⢀⣿⣿⣿⣼⡇⣿⡗⣿⡀⢰⣽⣿⠄⠀⠀⠀⠀⠀⠀⠀⡁⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⡧⢸⠀⢺⣾⣷⣂⣠⣷⣿⣿⠀⠀⠀⠀⠀⣤⣦⡶⡾⠿⢿⣿⣿⠇⠿⠧⢯⠥⡼⠿⠉⠀⠀⠀⠀⠀⠀⠀⠔⡇⠄⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⡟⣿⠩⢂⢹⢿⡞⠋⣸⣿⣿⣿⠘⠀⢀⡴⣮⣿⣿⣷⣾⣶⣿⣿⡦⠒⠂⠈⠀⠉⠴⢖⠀⠀⠀⠀⠀⠀⠀⠀⡁⠀⠀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⡇⣟⡘⠿⣿⢻⡟⠂⣿⣿⣿⠿⢻⢹⣿⣿⣿⣿⣽⣟⡝⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠍⡒⠚⢣⡤⡅⡀⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⢘⣀⡀⡀⠈⠀⠀⠀⠀⠀⠀⠀⢸⢸⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⢀⠤⠀⠢⡆⢿⣦⠀⠀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⠀⠀⢀⠜⠂⠉⠗⣆⠀⠀⠀⠀⠀⠀⠀⢘⣿⣿⣿⣿⢿⢿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣷⣆⠀⠀⡀⡌⠀⠀⠀⡇⣦⠻⣵⡀⠀⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⠀⢀⡀⠈⠀⡁⠈⢃⡎⠠⡠⠀⠀⠀⠀⠀⠸⡙⢯⣿⡿⣾⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⡟⠀⢠⢖⡉⠢⣀⠀⡆⠼⡧⢝⣷⢂⠀⠀⠀
+⡇⠀⠀⠀⠀⠀⣀⠞⡁⠀⡠⠁⠠⣈⡧⠀⠱⢦⢀⠀⠀⠀⠀⠑⢌⠻⡇⣿⣟⣿⡃⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⠿⠟⠃⠀⠌⠈⢱⣄⡉⠢⠇⠔⠁⠈⠛⢊⢦⠀⠀
+⡇⠀⠀⠀⢀⠑⠀⠀⠀⡋⢀⠀⡠⢾⡆⠂⠀⠀⠡⡁⡀⠀⠀⠀⢰⡄⢸⠹⠿⣿⠾⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠁⡀⠀⠀⠀⠀⠀⠀⠀⠡⣣⡀
+⡇⠀⣀⠔⠁⠀⠀⠀⠘⠃⠀⠈⠉⠉⠀⠀⠀⠀⠀⠈⠪⡢⠀⠀⠀⠖⡝⠀⠀⠀⠀⠈⠑⣄⢀⠀⠀⠀⠲⠀⡠⢠⢢⠂⠀⠀⠀⠀⠀⠛⠂⠀⠀⠀⠀⠀⠀⠀⠸⡷
+⣧⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⡄⠀⢠⡄⠀⠀⠀⠀⠀⠀⠀⠙⠓⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+    </pre>
+
+  </section>
+
+
+
+
+  <section class="chapter" id="sky6">
+
+    <h1 class="end-title">About Pharrell Williams</h1>
+
+
+
+    <div class="final-text">
+
+      Williams was born on April 5, 1973, in Virginia Beach, Virginia, the eldest of the three sons of teacher Carolyn and handyman Pharoah Williams.His ancestry goes back many generations in Virginia and North Carolina. One of his ancestors journeyed to West Africa in 1831, prompting other relatives to emigrate from the U.S. to Liberia in 1832. Williams met Chad Hugo in a seventh-grade summer band camp, where Williams played drums and Hugo played tenor saxophone. They attended Princess Anne High School where they were in the school's band, the Fabulous Marching Cavaliers. Williams graduated from high school in 1991 and he attended Northwestern University for two years before dropping out.1992–2004: The Neptunes and N.E.R.D. In the early 1990s, Williams formed a hip-hop group named Surrounded by Idiots with Chad Hugo, Magoo, and cousin Timbaland; they disbanded before making any records. He then formed a four-piece "R&B-type" group, the Neptunes, with Hugo and friends Shay Haley and Mike Etheridge.They entered a high school talent show, where they were discovered by producer Teddy Riley, whose studio was next to the school. After graduating, the group signed with Riley. Williams wrote Riley's verse on Wreckx-n-Effect's 1992 hit "Rump Shaker". As the Neptunes, Williams and Hugo produced Noreaga's 1998 single "Superthug". The Neptunes began working with rap duo Clipse (rappers Pusha T and Malice) in the late 1990s, and worked on Clipse's album Exclusive Audio Footage, which was not released.[26]The Neptunes produced Mystikal's single "Shake Ya Ass" (2000), Jay-Z's single "I Just Wanna Love U (Give It 2 Me)" (2000), and Nelly's single "Hot in Herre" (2002).They worked with singer Kelis, producing her first two studio albums, Kaleidoscope (1999) and Wanderland (2001). In 2001, N.E.R.D., a band composed of Williams, Hugo, and Haley, released their debut album In Search of.... Williams and Hugo signed Clipse to Arista Records through Williams's Star Trak Entertainment imprint in 2001.The Neptunes produced songs on singer Babyface's 2001 album, Face2Face, including its lead single "There She Goes".The Neptunes produced the Britney Spears songs "I'm a Slave 4 U" and "Boys" for her third studio album, Britney (2001).
+    </div>
+
+
+   
+
+    <div class="image-grid">
+
+      <img src="image1.jpg.jxl" alt="Pharrell image 1">
+
+      <img src="image2.jpeg" alt="Pharrell image 2">
+
+      <img src="image3.jpeg" alt="Pharrell image 3">
+
+      <img src="image4.jpg" alt="Pharrell image 4">
+
+    </div>
+
+  </section>
+
+
+</body>
+</html>
